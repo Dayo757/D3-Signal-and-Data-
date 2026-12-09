@@ -1,5 +1,7 @@
 // Paste your two links between the quotes
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxKcx6VxbRvTVB1XVelJRPtktVUZoiiOsEG-1ZXoZXD0pALdLvQngSN0IvjBZGM8tXm/exec';
+// Google Tag Manager container ID, for example 'GTM-ABC1234'. Leave empty until you have one.
+const GTM_ID='';
 const BOOKING_URL='https://cal.com/d3-signal-data/initial-consultation';
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.15});
@@ -13,7 +15,7 @@ if(!s1.hidden){next.click();return}
 if(!SCRIPT_URL){done('Preview only','Nothing was sent. Once connected, visitors see their booking button here.',BOOKING_URL,'Book your call');return}
 send.disabled=true;send.textContent='Sending...';
 try{const r=await fetch(SCRIPT_URL,{method:'POST',body:new URLSearchParams(new FormData(f))});if(!(await r.json()).ok)throw 0;
-done('Got it','Pick a time for your free call. You can choose phone or video.',BOOKING_URL,'Book your call')}
+if(window.D3dl)D3dl.lead();done('Got it','Pick a time for your free call. You can choose phone or video.',BOOKING_URL,'Book your call')}
 catch(_){done('That did not send','Please email d3signalanddata@gmail.com instead.','mailto:d3signalanddata@gmail.com','Email me')}};
 }
 const c=document.querySelector('[aria-current]');if(c)c.parentNode.scrollLeft=c.offsetLeft-(innerWidth-c.offsetWidth)/2;
@@ -121,3 +123,41 @@ const open=()=>{if(box)return;const cur=read()||{a:false,m:false};
 const s=document.getElementById('cookie-settings');if(s)s.onclick=open;
 if(!read())open();
 })();
+
+/*d3dl*/
+(function(){
+const dl=window.dataLayer=window.dataLayer||[];
+const uid=()=>{try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}};
+const SV={'tag-manager':'Google Tag Manager','analytics':'GA4 analytics','pixels':'Meta and TikTok pixels','server-side':'Server-side tracking','consent':'Cookie consent','app-tracking':'App tracking','customer-data':'Customer data and CDPs','lead-automation':'Lead capture and auto-replies'};
+const slug=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')||'index';
+const type=slug==='index'?'home':SV[slug]?'service':slug==='quiz'?'quiz':slug==='privacy'?'privacy':'other';
+const push=o=>dl.push(o);
+push({event:'page_context',page_type:type,page_slug:slug,service_name:SV[slug]||undefined});
+// clicks on buttons and calls to action (never the cookie banner)
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.btn,button.btn');if(!a||a.closest('.cb'))return;
+ const sec=a.closest('section,header,footer');const where=(sec&&(sec.id||sec.tagName.toLowerCase()))||'page';
+ if(a.id==='book'){push({event:'book_call_click',event_id:uid(),destination:a.getAttribute('href')||''});return}
+ if(a.id==='send'||a.id==='next'||a.classList.contains('cont'))return;
+ push({event:'cta_click',cta_text:(a.textContent||'').trim().slice(0,60),cta_location:where,destination:a.getAttribute('href')||''})},true);
+// form
+const f=document.getElementById('f');
+if(f){let started=false;
+ f.addEventListener('focusin',()=>{if(started)return;started=true;push({event:'form_start',form_source:document.getElementById('quiz')?'quiz':'form'})});
+ const s2=document.getElementById('s2');
+ if(s2)new MutationObserver(()=>{if(!s2.hidden)push({event:'form_step_complete',step:1})}).observe(s2,{attributes:true,attributeFilter:['hidden']});
+ window.D3dl={lead:()=>{const v=n=>(f.elements[n]&&f.elements[n].value)||'';
+  push({event:'generate_lead',event_id:uid(),lead_source:document.getElementById('quiz')?'quiz':'form',service_interest:v('service'),ad_channel:v('channel'),goal:v('goal'),monthly_spend:v('spend'),marketing_opt_in:!!(f.elements.marketing&&f.elements.marketing.checked)})}};
+}
+// quiz
+const qz=document.getElementById('quiz');
+if(qz){let st=false,fin=false;
+ qz.addEventListener('click',e=>{if(!st&&e.target.closest('.opt')){st=true;push({event:'quiz_start'})}});
+ new MutationObserver(()=>{if(fin)return;const h=qz.querySelector('h2');if(h&&/what I think you need/i.test(h.textContent)){fin=true;
+  const rec=[...qz.querySelectorAll('a.card h3')].map(x=>x.textContent.trim());push({event:'quiz_complete',recommended_services:rec.join(', '),recommended_count:rec.length})}}).observe(qz,{childList:true});
+}
+})();
+
+// Google Tag Manager loader: only runs when GTM_ID is filled in at the top of this file
+(function(){if(typeof GTM_ID==='undefined'||!/^GTM-[A-Z0-9]+$/.test(GTM_ID))return;
+window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;document.head.appendChild(s)})();
