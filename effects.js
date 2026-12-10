@@ -86,6 +86,22 @@ const onScroll=()=>{sq=0;const y=scrollY;
 addEventListener('scroll',()=>{if(!sq)sq=requestAnimationFrame(onScroll)},{passive:true});
 onScroll();
 
+/* ---------- Touch screens: card glow without a mouse ----------
+   Static red glow on cards and FAQs, a one-time light sweep as each card scrolls in,
+   and a short glow where the visitor taps. Reduced motion keeps only the static glow. */
+if(!fine){
+  doc.classList.add('fx-touch');
+  const cards=document.querySelectorAll('.card,details');
+  if(!reduce&&'IntersectionObserver' in window){
+    const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;so.unobserve(e.target);
+      const el=e.target;setTimeout(()=>{el.classList.add('sweep');setTimeout(()=>el.classList.remove('sweep'),1300)},450)}),{threshold:.4});
+    cards.forEach(c=>so.observe(c));
+  }
+  document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('.card,details');if(!el)return;
+    const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');
+    el.classList.add('tap');clearTimeout(el._tp);el._tp=setTimeout(()=>el.classList.remove('tap'),reduce?150:600)},{passive:true});
+}
+
 if(!fx)return; /* everything below is mouse-only and motion-based */
 
 /* ---------- Cursor spotlight on cards ---------- */

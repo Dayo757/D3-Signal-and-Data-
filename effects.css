@@ -84,6 +84,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 .to-top:focus-visible{outline:2px solid #ff3b30;outline-offset:3px}
 @media (min-width:900px){.to-top{right:28px;bottom:28px}}
 
+
+/* ---------- Touch screens: card glow (set by effects.js when there is no mouse) ---------- */
+.fx-touch .card,.fx-touch details{position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(120% 90% at 0% 0%,#e8120c1a,transparent 55%),linear-gradient(160deg,#211a1c,#171214)}
+.fx-touch .card::before,.fx-touch details::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),#e8120c33,transparent 70%)}
+.fx-touch .card.tap::before,.fx-touch details.tap::before{opacity:1;transition:opacity .1s}
+.fx-touch .card::after,.fx-touch details::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);transform:translateX(-110%)}
+.fx-touch .card.sweep::after,.fx-touch details.sweep::after{animation:card-sweep 1.2s cubic-bezier(.22,1,.36,1)}
+@keyframes card-sweep{to{transform:translateX(110%)}}
+.fx-touch .card.tap,.fx-touch details.tap{border-color:#e8120c66}
+
 /* ---------- Reduced motion: keep everything usable, drop the movement ---------- */
 @media (prefers-reduced-motion:reduce){
   .dd-panel,.to-top{transform:none!important}
