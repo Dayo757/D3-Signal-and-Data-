@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GA4 analytics | D3 Signal and Data</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0c0a0b">
+<!--d3seo--><meta name="description" content="GA4 setup that tracks what visitors actually do, built around your goals and not just page views. London freelancer. Book a free call.">
+<link rel="canonical" href="https://d3signal.uk/analytics.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="D3 Signal and Data">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="GA4 analytics | D3 Signal and Data">
+<meta property="og:description" content="GA4 setup that tracks what visitors actually do, built around your goals and not just page views. London freelancer. Book a free call.">
+<meta property="og:url" content="https://d3signal.uk/analytics.html">
+<meta property="og:image" content="https://d3signal.uk/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://d3signal.uk/og-image.png">
+<!--d3c--><script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+(function(){try{var s=JSON.parse(localStorage.getItem('d3consent')||'null');if(s&&s.v===1&&Date.now()-s.t<15552000000){gtag('consent','update',{analytics_storage:s.a?'granted':'denied',ad_storage:s.m?'granted':'denied',ad_user_data:s.m?'granted':'denied',ad_personalization:s.m?'granted':'denied'})}}catch(e){}})();
+</script>
+
+</head>
+<body>
+<header class="w hero"><nav><a href="index.html" aria-label="D3 Signal and Data home"><img class="logo" src="logo.svg" alt="D3 Signal and Data" height="40"></a></nav></header>
+<div class="menu"><a href="index.html">Home</a><a href="tag-manager.html">Tag Manager</a><a href="analytics.html" aria-current="page">GA4</a><a href="pixels.html">Pixels</a><a href="app-tracking.html">Apps</a><a href="server-side.html">Server-side</a><a href="customer-data.html">Customer data</a><a href="consent.html">Consent</a><a href="lead-automation.html">Auto replies</a></div>
+<header class="w"><h1>See what visitors <em>actually do</em></h1><p>GA4 set up around your goals, not just page views.</p><a class="btn" href="#check">Book a free call</a></header>
+<main class="w"><section><h2 class="rv">How it <em>works</em></h2><ul class="flow"><li class="rv">Lands on your site</li><li class="rv">Views a product</li><li class="rv">Starts checkout</li><li class="rv">Buys</li></ul></section><section><h2 class="rv">What you <em>get</em></h2><div class="card rv"><h3>Events for the actions that matter</h3></div><div class="card rv"><h3>Key events marked so you can report on them</h3></div><div class="card rv"><h3>A short walk-through of where to look</h3></div><p class="rv">Good to know: GA4 collects from the point it is set up. It cannot fill in the past.</p></section>
+<section class="rv" id="reach"><h2>Let’s <em>talk</em></h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p><div class="two"><a class="btn" href="#check">Book your free call</a><a class="btn alt" href="quiz.html">Not sure? Take the quiz</a></div></section><section class="light rv" id="check"><h2>Book your free call</h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p>
+<form id="f"><input type="hidden" name="service" value="GA4 analytics"><input class="hp" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true">
+<fieldset id="s1"><p>Step 1 of 2: about you</p>
+<input name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="80" required>
+<input name="email" type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" maxlength="120" required>
+<input name="website" placeholder="Your website" aria-label="Your website" maxlength="200" required>
+<button class="btn" type="button" id="next">Next</button></fieldset>
+<fieldset id="s2" hidden><p>Step 2 of 2: your tracking</p>
+<select name="goal" aria-label="Main goal" required><option value="">What do you want more of?</option><option>Leads</option><option>Sales</option><option>Bookings</option></select>
+<select name="channel" aria-label="Where you advertise" required><option value="">Where do you advertise?</option><option>Meta</option><option>Google</option><option>TikTok</option><option>More than one</option><option>Not yet</option></select>
+<select name="spend" aria-label="Monthly ad spend" required><option value="">Monthly ad spend</option><option>Nothing yet</option><option>Under £500</option><option>£500 to £2,000</option><option>£2,000 to £10,000</option><option>Over £10,000</option></select>
+<textarea name="problem" rows="3" maxlength="1000" placeholder="What's going wrong with your tracking?" aria-label="What is going wrong" required></textarea>
+<label class="tick"><input type="checkbox" name="marketing" value="yes">Email me occasional tracking tips</label>
+<button class="btn" id="send">Book my free call</button></fieldset>
+<p style="margin:0;font-size:14px">Your details are used to reply to you. <a href="privacy.html">Privacy</a></p></form>
+<div id="done" hidden><h2 id="dh"></h2><p id="dp"></p><a class="btn" id="book">Book your call</a></div></section>
+</main>
+<footer class="w"><p class="slg">Stop guessing. Start knowing.</p><p>Your data, put to work.</p><p><button class="lnk" id="cookie-settings" type="button">Cookie settings</button> · <a href="privacy.html">Privacy</a></p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
