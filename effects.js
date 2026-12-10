@@ -1,0 +1,131 @@
+/* effects.js: interactive UI layer, loaded after site.js.
+   Separate from site.js on purpose: it never touches tracking, consent, forms or the booking embed.
+   Mouse-only effects (magnetic buttons, spotlight, tilt, cursor ring) run only on a real mouse/trackpad,
+   and nothing that moves runs when the visitor has asked for reduced motion. */
+(function(){
+const doc=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const fx=fine&&!reduce;
+if(fx)doc.classList.add('fx-fine');
+const page=(location.pathname.split('/').pop()||'index.html');
+
+/* ---------- Services dropdown, built from the links already in .menu ---------- */
+const menu=document.querySelector('.menu');
+if(menu){
+  const links=[...menu.querySelectorAll('a')];
+  const home=links.find(a=>/(^|\/)index\.html$/.test(a.getAttribute('href')));
+  const svc=links.filter(a=>a!==home);
+  const INFO={
+    'tag-manager.html':['Google Tag Manager','One container for all your tags'],
+    'analytics.html':['GA4 analytics','Set up around your goals'],
+    'pixels.html':['Meta and TikTok pixels','So ads learn from real results'],
+    'app-tracking.html':['App tracking','Firebase and install tracking'],
+    'server-side.html':['Server-side tracking','Optional add-on'],
+    'customer-data.html':['Customer data and CDPs','What you collect and where it goes'],
+    'consent.html':['Cookie consent','Tags that respect each choice'],
+    'lead-automation.html':['Lead capture and auto-replies','Instant replies and booking links']};
+  if(home&&svc.length){
+    const onSvc=svc.some(a=>a.hasAttribute('aria-current'));
+    const dd=document.createElement('div');dd.className='dd';
+    const btn=document.createElement('button');btn.type='button';btn.className='dd-btn'+(onSvc?' cur':'');
+    btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','dd-services');
+    btn.innerHTML='Services<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const ul=document.createElement('ul');ul.className='dd-panel';ul.id='dd-services';
+    svc.forEach(a=>{const i=INFO[a.getAttribute('href')];const li=document.createElement('li');
+      if(i){a.textContent=i[0];const s=document.createElement('small');s.textContent=i[1];a.append(s)}
+      li.append(a);ul.append(li)});
+    dd.append(btn,ul);
+    const quiz=document.createElement('a');quiz.href='quiz.html';quiz.textContent='Quiz';
+    if(page==='quiz.html')quiz.setAttribute('aria-current','page');
+    menu.replaceChildren(home,dd,quiz);
+    if(page!=='book.html'){
+      const chk=document.getElementById('check');
+      const cta=document.createElement('a');cta.className='dd-cta';cta.textContent='Book a call';
+      cta.href=chk&&!chk.hidden?'#check':'index.html#check';
+      menu.append(cta);
+    }
+    menu.classList.add('dd-on');menu.setAttribute('role','navigation');menu.setAttribute('aria-label','Main');
+    menu.scrollLeft=0;
+
+    const items=()=>[...ul.querySelectorAll('a')];
+    let t=0,byHover=false;
+    const open=()=>{clearTimeout(t);dd.classList.add('open');btn.setAttribute('aria-expanded','true')};
+    const close=(focusBtn)=>{clearTimeout(t);byHover=false;dd.classList.remove('open');btn.setAttribute('aria-expanded','false');if(focusBtn)btn.focus()};
+    const isOpen=()=>dd.classList.contains('open');
+    btn.addEventListener('click',()=>{if(isOpen()&&byHover){byHover=false;return}byHover=false;isOpen()?close():open()});
+    btn.addEventListener('keydown',e=>{
+      if(e.key==='ArrowDown'){e.preventDefault();open();items()[0].focus()}
+      else if(e.key==='ArrowUp'){e.preventDefault();open();items().at(-1).focus()}
+      else if(e.key==='Escape'&&isOpen()){e.preventDefault();close(true)}});
+    ul.addEventListener('keydown',e=>{const l=items();const k=l.indexOf(document.activeElement);
+      if(e.key==='ArrowDown'){e.preventDefault();l[(k+1)%l.length].focus()}
+      else if(e.key==='ArrowUp'){e.preventDefault();l[(k-1+l.length)%l.length].focus()}
+      else if(e.key==='Home'){e.preventDefault();l[0].focus()}
+      else if(e.key==='End'){e.preventDefault();l.at(-1).focus()}
+      else if(e.key==='Escape'){e.preventDefault();close(true)}});
+    dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))close()});
+    document.addEventListener('click',e=>{if(isOpen()&&!dd.contains(e.target))close()});
+    if(fine){
+      dd.addEventListener('mouseenter',()=>{if(!isOpen())byHover=true;open()});
+      dd.addEventListener('mouseleave',()=>{t=setTimeout(close,180)});
+    }
+  }
+}
+
+/* ---------- Sticky nav scrolled state + back to top ---------- */
+const top=document.createElement('button');top.type='button';top.className='to-top';top.setAttribute('aria-label','Back to top');
+top.innerHTML='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M3.5 8.5L9 3l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+top.addEventListener('click',()=>{scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  const first=document.querySelector('header a');if(first)first.focus({preventScroll:true})});
+document.body.append(top);
+let sq=0;
+const onScroll=()=>{sq=0;const y=scrollY;
+  if(menu)menu.classList.toggle('scrolled',y>8&&menu.getBoundingClientRect().top<=0);
+  top.classList.toggle('on',y>innerHeight*1.2)};
+addEventListener('scroll',()=>{if(!sq)sq=requestAnimationFrame(onScroll)},{passive:true});
+onScroll();
+
+if(!fx)return; /* everything below is mouse-only and motion-based */
+
+/* ---------- Cursor spotlight on cards ---------- */
+let sp=0,spE=null;
+document.addEventListener('pointermove',e=>{spE=e;if(!sp)sp=requestAnimationFrame(()=>{sp=0;
+  const el=spE.target.closest&&spE.target.closest('.card,details');if(!el)return;
+  const r=el.getBoundingClientRect();el.style.setProperty('--mx',(spE.clientX-r.left)+'px');el.style.setProperty('--my',(spE.clientY-r.top)+'px')})},{passive:true});
+
+/* ---------- Tilt on linked cards (max 4 degrees) ---------- */
+document.querySelectorAll('a.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{if(c.classList.contains('rv')&&!c.classList.contains('on'))return;
+    const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.classList.add('tilt');c.style.transform='perspective(900px) rotateX('+(-y*4).toFixed(2)+'deg) rotateY('+(x*4).toFixed(2)+'deg) translateY(-4px)'});
+  c.addEventListener('pointerleave',()=>{c.style.transform='';setTimeout(()=>{if(!c.style.transform)c.classList.remove('tilt')},200)});
+});
+
+/* ---------- Magnetic buttons (max 6px pull, not on form buttons) ---------- */
+document.querySelectorAll('.btn').forEach(b=>{
+  if(b.closest('form,.cb'))return;
+  b.classList.add('mag');
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+    const dx=(e.clientX-r.left-r.width/2)*.18,dy=(e.clientY-r.top-r.height/2)*.3;
+    const cl=v=>Math.max(-6,Math.min(6,v)).toFixed(1)+'px';
+    b.style.setProperty('--tx',cl(dx));b.style.setProperty('--ty',cl(dy))});
+  b.addEventListener('pointerleave',()=>{b.style.removeProperty('--tx');b.style.removeProperty('--ty')});
+});
+
+/* ---------- Custom cursor: follower ring, real cursor stays visible ---------- */
+const ring=document.createElement('div');ring.className='cur-ring';ring.setAttribute('aria-hidden','true');document.body.append(ring);
+let mx=-100,my=-100,rx=-100,ry=-100,raf=0;
+const step=()=>{rx+=(mx-rx)*.25;ry+=(my-ry)*.25;ring.style.transform='translate3d('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px,0)';
+  raf=(Math.abs(mx-rx)+Math.abs(my-ry)>.3)?requestAnimationFrame(step):0};
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;
+  if(!ring.classList.contains('on')){rx=mx;ry=my;ring.classList.add('on')}
+  const t=e.target;
+  const txt=t.closest&&t.closest('input,textarea,select,iframe,.cb');
+  ring.style.visibility=txt?'hidden':'';
+  ring.classList.toggle('big',!!(t.closest&&t.closest('a,button,summary,label,[role="button"]')));
+  if(!raf)raf=requestAnimationFrame(step)},{passive:true});
+document.addEventListener('pointerdown',()=>ring.classList.add('down'));
+document.addEventListener('pointerup',()=>ring.classList.remove('down'));
+document.addEventListener('mouseout',e=>{if(!e.relatedTarget)ring.classList.remove('on')});
+})();
