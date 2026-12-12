@@ -102,3 +102,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
   .dd-panel,.to-top{transform:none!important}
   .cur-ring{display:none}
 }
+
+/* ---------- Floating "Book a call" ---------- */
+.float-cta{position:fixed;left:18px;bottom:18px;z-index:30;padding:12px 22px;font-size:15px;box-shadow:0 8px 26px #e8120c55;
+  opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s,transform .35s}
+.float-cta.show{opacity:1;transform:none;pointer-events:auto}
+.float-cta.show.dim{opacity:.35}
+.float-cta.show.dim:hover,.float-cta.show:focus-visible{opacity:1}
+@media (prefers-reduced-motion:reduce){.float-cta{transform:none}}
