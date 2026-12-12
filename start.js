@@ -65,15 +65,24 @@ const tips=()=>{const T=[],add=(id,t,p)=>T.push({id,t,p});
  return T};
 
 const latest=document.getElementById('st-latest');
+const cnt=document.getElementById('st-count');
+// Snapshot: a quiet numbered list. The newest tip opens, the rest fold to one line (tap to open).
 const drawTips=()=>{const T=tips(),ids=new Set(T.map(x=>x.id));let fresh=null;
- [...tipsEl.children].forEach(li=>{if(!ids.has(li.dataset.id)){li.classList.add('out');setTimeout(()=>li.remove(),300)}});
- T.forEach((x,n)=>{if(tipsEl.querySelector('[data-id="'+x.id+'"]:not(.out)'))return;
-  fresh=x;const li=document.createElement('li');li.dataset.id=x.id;li.style.setProperty('--n',n);
-  const b=document.createElement('b'),p=document.createElement('p');b.textContent=x.t;p.textContent=x.p;li.append(b,p);tipsEl.append(li)});
+ [...tipsEl.children].forEach(li=>{if(!ids.has(li.dataset.id)&&!li.classList.contains('out')){li.classList.add('out');setTimeout(()=>li.remove(),250)}});
+ T.forEach(x=>{if(tipsEl.querySelector('[data-id="'+x.id+'"]:not(.out)'))return;
+  fresh=x;const li=document.createElement('li');li.dataset.id=x.id;
+  const h=document.createElement('button');h.type='button';h.className='st-tip-h';h.setAttribute('aria-expanded','false');
+  const num=document.createElement('i'),b=document.createElement('b');b.textContent=x.t;h.append(num,b);
+  const p=document.createElement('p');p.textContent=x.p;
+  h.onclick=()=>{const o=!li.classList.contains('open');li.classList.toggle('open',o);h.setAttribute('aria-expanded',o)};
+  li.append(h,p);tipsEl.append(li)});
+ if(fresh)[...tipsEl.children].forEach(li=>{const o=li.dataset.id===fresh.id;li.classList.toggle('open',o);li.firstChild.setAttribute('aria-expanded',o)});
+ [...tipsEl.querySelectorAll('li:not(.out)')].forEach((li,n)=>{li.firstChild.firstChild.textContent=String(n+1).padStart(2,'0')});
  snap.classList.toggle('has',T.length>0);
- // phones: the snapshot sits below the form, so show the newest tip above the questions
- if(latest&&fresh){latest.hidden=false;latest.innerHTML='';const b=document.createElement('b'),p=document.createElement('span');
-  b.textContent='New tip: '+fresh.t;p.textContent=T.length+(T.length===1?' tip':' tips')+' in your snapshot below';latest.append(b,p);
+ if(cnt)cnt.textContent=T.length?T.length+(T.length===1?' tip':' tips'):'';
+ // phones: the snapshot sits below the form, so show a one-line note above the questions
+ if(latest&&fresh){latest.hidden=false;latest.textContent='';const b=document.createElement('b'),p=document.createElement('span');
+  b.textContent=fresh.t;p.textContent=T.length+(T.length===1?' tip':' tips')+' below';latest.append(b,p);
   latest.classList.remove('pop');void latest.offsetWidth;latest.classList.add('pop')}};
 
 const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt)x.textContent=txt;return x};
