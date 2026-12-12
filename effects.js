@@ -38,7 +38,9 @@ if(menu){
     dd.append(btn,ul);
     const quiz=document.createElement('a');quiz.href='quiz';quiz.textContent='Quiz';
     if(page==='quiz')quiz.setAttribute('aria-current','page');
-    menu.replaceChildren(home,dd,quiz);
+    const pr=document.createElement('a');pr.href='pricing';pr.textContent='Pricing';
+    if(page==='pricing')pr.setAttribute('aria-current','page');
+    menu.replaceChildren(home,dd,pr,quiz);
     if(page!=='book'){
       const chk=document.getElementById('check');
       const cta=document.createElement('a');cta.className='dd-cta';cta.textContent='Book a call';

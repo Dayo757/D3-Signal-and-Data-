@@ -110,3 +110,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 .float-cta.show.dim{opacity:.35}
 .float-cta.show.dim:hover,.float-cta.show:focus-visible{opacity:1}
 @media (prefers-reduced-motion:reduce){.float-cta{transform:none}}
+@media (max-width:420px){.menu.dd-on{gap:4px;padding:10px 6px}.menu.dd-on>a,.dd-btn{padding:9px 10px;font-size:13px}}
+@media (max-width:380px){.menu.dd-on>a[href="quiz"]{display:none}}

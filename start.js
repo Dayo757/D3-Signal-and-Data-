@@ -1,6 +1,6 @@
 /* start.js: the "Free tracking check" lead form on start.html.
    Sends to the same Apps Script as the old form (SCRIPT_URL in site.js).
-   Old field names are kept, new ones are added: site_platform, current_setup, problem_type, timeline, heard_from, lead_source. */
+   Old field names are kept, new ones are added: site_platform, current_setup, problem_type, timeline, budget, heard_from, lead_source. */
 // Quick-start box on other pages: one tap opens start.html with the goal and service filled in
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.qs a');if(!a)return;
  (window.dataLayer=window.dataLayer||[]).push({event:'cta_click',cta_text:(a.textContent||'').trim().slice(0,60),cta_location:'quick_start',destination:a.getAttribute('href')||''})});
@@ -11,7 +11,7 @@ const tipsEl=document.getElementById('st-tips'),fill=document.getElementById('st
 const dl=window.dataLayer=window.dataLayer||[];
 const uid=()=>{try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}};
 const qs=new URLSearchParams(location.search);
-const S={goal:'',channel:[],spend:'',setup:[],site:'',ptype:[],details:'',timeline:'',service:(qs.get('service')||'Not sure yet').slice(0,80)};
+const S={goal:'',channel:[],spend:'',setup:[],site:'',ptype:[],details:'',timeline:'',budget:'',service:(qs.get('service')||'Not sure yet').slice(0,80)};
 
 // Steps. Each question: k = answer key, multi = tick many, solo = option that clears the others.
 const STEPS=[
@@ -21,7 +21,8 @@ const STEPS=[
  {name:'setup',qs:[{k:'setup',t:'What do you have set up now?',multi:1,solo:'Not sure',o:['Tag Manager','GA4','Meta Pixel','Conversions API','TikTok Pixel','Cookie banner','Not sure']},
   {k:'site',t:'Your website is built on',o:['Shopify','WordPress','Wix or Squarespace','Webflow','Custom build','Mobile app']}]},
  {name:'problem',qs:[{k:'ptype',t:'What is going wrong?',multi:1,o:['Numbers don’t match','Leads or sales not tracked','Ads not optimising','Data lost after cookies or iOS','Don’t know what’s set up','Something else']},
-  {k:'timeline',t:'When do you want this fixed?',o:['As soon as possible','This month','Just exploring']}]},
+  {k:'timeline',t:'When do you want this fixed?',o:['As soon as possible','This month','Just exploring']},
+  {k:'budget',t:'Budget for this work',o:['Under £300','£300 to £1,000','£1,000+','Monthly retainer','Not sure']}]},
  {name:'contact'}
 ];
 const N=STEPS.length;
@@ -59,6 +60,7 @@ const tips=()=>{const T=[],add=(id,t,p)=>T.push({id,t,p});
  if(has('ptype','Leads or sales not tracked'))add('nt','Track success, not the button','Count the lead when the form actually sends, so failed sends are not counted.');
  if(has('ptype','Ads not optimising'))add('no','Ads chase the event you send','If you send clicks or page views, the ads find clickers, not buyers.');
  if(has('ptype','Data lost after cookies or iOS'))add('ss','Server-side can help','It can recover some events you are allowed to collect. It does not get around consent.');
+ if(has('budget','Under £300'))add('bud','A small budget still works','Start with an audit or one fix, such as a single pixel. I will suggest the best first step on the call.');
  if(has('ptype','Don’t know what’s set up'))add('aud','Start with an audit','A tag audit lists what fires, where and when. It is usually step one.');
  return T};
 
@@ -130,13 +132,13 @@ form.onsubmit=async e=>{e.preventDefault();
  const btn=document.getElementById('st-send');btn.disabled=true;btn.textContent='Sending...';
  const fd=new FormData(form);
  const prob=(S.ptype.join(', ')||'Not given')+(S.details.trim()?'. '+S.details.trim():'');
- const add={service:S.service,goal:S.goal,channel:S.channel.join(', '),spend:S.spend,problem:prob,site_platform:S.site,current_setup:S.setup.join(', '),problem_type:S.ptype.join(', '),timeline:S.timeline,lead_source:'start_page'};
+ const add={service:S.service,goal:S.goal,channel:S.channel.join(', '),spend:S.spend,problem:prob,site_platform:S.site,current_setup:S.setup.join(', '),problem_type:S.ptype.join(', '),timeline:S.timeline,budget:S.budget,lead_source:'start_page'};
  Object.keys(add).forEach(k=>fd.set(k,add[k]));
  let sent=false;
  try{if(typeof SCRIPT_URL!=='string'||!SCRIPT_URL)throw 0;
   const r=await fetch(SCRIPT_URL,{method:'POST',body:new URLSearchParams(fd)});if(!(await r.json()).ok)throw 0;sent=true}catch(_){}
  if(sent)push({event:'generate_lead',event_id:uid(),lead_source:'start_page',service_interest:S.service,ad_channel:add.channel,goal:S.goal,monthly_spend:S.spend,
-  site_platform:S.site,current_setup:add.current_setup,problem_type:add.problem_type,timeline:S.timeline,heard_from:fd.get('heard_from')||'',marketing_opt_in:!!fd.get('marketing'),tips_shown:tipsEl.children.length});
+  site_platform:S.site,current_setup:add.current_setup,problem_type:add.problem_type,timeline:S.timeline,budget:S.budget,heard_from:fd.get('heard_from')||'',marketing_opt_in:!!fd.get('marketing'),tips_shown:tipsEl.children.length});
  finish(sent,(fd.get('name')||'').split(' ')[0])};
 
 const finish=(sent,first)=>{fill.style.width='100%';
