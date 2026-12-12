@@ -2,7 +2,7 @@
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxKcx6VxbRvTVB1XVelJRPtktVUZoiiOsEG-1ZXoZXD0pALdLvQngSN0IvjBZGM8tXm/exec';
 // Google Tag Manager container ID, for example 'GTM-ABC1234'. Leave empty until you have one.
 const GTM_ID='GTM-WJ3CLPT4';
-const BOOKING_URL='book.html';
+const BOOKING_URL='book';
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
@@ -65,7 +65,7 @@ if(cd==='Maybe later')add('customer-data','Not urgent, but worth planning so tod
 if(!R.length)add('tag-manager','Your basics look covered. A review can still find gaps and untidy tags.',1);
 R.sort((a,b)=>a.tier-b.tier);
 const L=['Start here','Also useful','Worth discussing'];
-qz.innerHTML='<h2>Here’s what I think you need</h2><p>This is based only on your answers. Book your free call and we’ll walk through it together, with a look at your actual setup.</p>'+R.map(r=>'<a class="card" href="'+r.k+'.html"><b class="tier">'+L[r.tier]+'</b><h3>'+NAME[r.k]+'</h3><p>'+r.why+'</p></a>').join('')+'<a class="btn" href="#check" id="go">Book your free call</a>';
+qz.innerHTML='<h2>Here’s what I think you need</h2><p>This is based only on your answers. Book your free call and we’ll walk through it together, with a look at your actual setup.</p>'+R.map(r=>'<a class="card" href="'+r.k+'"><b class="tier">'+L[r.tier]+'</b><h3>'+NAME[r.k]+'</h3><p>'+r.why+'</p></a>').join('')+'<a class="btn" href="#check" id="go">Book your free call</a>';
 const f=document.getElementById('f');
 f.elements.service.value=R.map(r=>NAME[r.k]).join(', ');
 f.querySelectorAll('.ch').forEach(x=>x.checked=ch.includes(x.value));
@@ -110,7 +110,7 @@ let box=null;
 const close=()=>{if(box){box.classList.remove('on');const b=box;setTimeout(()=>b.remove(),400);box=null}};
 const open=()=>{if(box)return;const cur=read()||{a:false,m:false};
  box=document.createElement('div');box.className='cb';box.setAttribute('role','dialog');box.setAttribute('aria-label','Cookie choices');
- box.innerHTML='<div class="cb-main"><b>Your choice on cookies</b><p>I only measure visits or run ad tools if you say yes. Saying no works just as well. <a href="privacy.html">Privacy</a></p>'+
+ box.innerHTML='<div class="cb-main"><b>Your choice on cookies</b><p>I only measure visits or run ad tools if you say yes. Saying no works just as well. <a href="privacy">Privacy</a></p>'+
  '<div class="cb-row"><button type="button" class="cb-b yes" data-x="all">Accept all</button><button type="button" class="cb-b no" data-x="none">Reject all</button></div><button type="button" class="cb-l" data-x="choose">Choose</button></div>'+
  '<div class="cb-pick" hidden><label class="tick"><input type="checkbox" checked disabled>Essential: always on, remembers this choice</label>'+
  '<label class="tick"><input type="checkbox" id="cb-a"'+(cur.a?' checked':'')+'>Analytics: counts visits, such as GA4</label>'+
