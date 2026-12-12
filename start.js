@@ -26,7 +26,6 @@ const STEPS=[
 ];
 const N=STEPS.length;
 let step=0,started=false;
-if(STEPS[0].qs[0].o.includes(qs.get('goal'))){S.goal=qs.get('goal');step=1}
 
 const push=o=>dl.push(o);
 const start=()=>{if(started)return;started=true;push({event:'form_start',form_source:'start_page'})};
@@ -150,5 +149,8 @@ const finish=(sent,first)=>{fill.style.width='100%';
  form.append(box);requestAnimationFrame(()=>box.classList.add('in'));
  form.scrollIntoView({behavior:'smooth',block:'start'})};
 
+// Arrived from a quick-start box: that tap answered step 1, so log the start and step 1 here
+if(STEPS[0].qs[0].o.includes(qs.get('goal'))){S.goal=qs.get('goal');step=1;start();
+ push({event:'form_step_complete',form_source:'start_page',step:1,step_name:'goal',prefilled:true})}
 drawTips();draw();
 })();
