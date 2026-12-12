@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="effects.css">
+<link rel="stylesheet" href="start.css">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -36,26 +37,12 @@ gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user
 <header class="w"><h1><span class="kick">Cookie consent and Consent Mode v2</span>Ask first, <em>then track</em></h1><p>A banner and tag rules that respect what each visitor chooses.</p><a class="btn" href="#check">Book a free call</a></header>
 <main class="w"><section><h2 class="rv">How it <em>works</em></h2><ul class="flow"><li class="rv">Visitor arrives</li><li class="rv">Banner asks</li><li class="rv">Visitor chooses</li><li class="rv">Tags follow that choice</li></ul></section><section><h2 class="rv">What you <em>get</em></h2><div class="card rv"><h3>A consent banner set up</h3></div><div class="card rv"><h3>Tags that wait for permission</h3></div><div class="card rv"><h3>Accept and decline both tested</h3></div><p class="rv">Good to know: This is technical setup, not legal advice. Check your privacy policy too.</p></section>
 <section><h2 class="rv">Problems I <em>fix</em></h2><div class="card rv"><h3>Tags firing before the visitor chooses</h3><p>The banner shows, but tracking starts anyway. This breaks UK rules.</p></div><div class="card rv"><h3>Google Ads asking for Consent Mode v2</h3><p>Without it, Google can limit your audiences and conversion data.</p></div><div class="card rv"><h3>Declining does nothing</h3><p>The decline button hides the banner, but the marketing tags still run.</p></div></section><section><h2 class="rv"><em>FAQs</em></h2><details class="rv"><summary>What is Consent Mode v2?</summary><p>It is how Google tags read a visitor's cookie choice. Google requires it for advertisers who use audiences in the UK and EU.</p></details><details class="rv"><summary>Which consent banner do you use?</summary><p>I work with tools such as Cookiebot, or a light custom banner like the one on this site.</p></details><details class="rv"><summary>Do you test that it works?</summary><p>Yes. I test accept and decline and check that each tag follows the choice.</p></details></section><section><h2 class="rv">Works well <em>with</em></h2><p class="rv">Consent controls when your <a href="pixels.html">pixels</a> and <a href="analytics.html">GA4</a> can run, and it still applies with <a href="server-side.html">server-side tracking</a>.</p></section>
-<section class="rv" id="reach"><h2>Let’s <em>talk</em></h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p><div class="two"><a class="btn" href="#check">Book your free call</a><a class="btn alt" href="quiz.html">Not sure? Take the quiz</a></div></section><section class="light rv" id="check"><h2>Book your free call</h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p>
-<form id="f"><input type="hidden" name="service" value="Cookie consent"><input class="hp" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true">
-<fieldset id="s1"><p>Step 1 of 2: about you</p>
-<input name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="80" required>
-<input name="email" type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" maxlength="120" required>
-<input name="website" placeholder="Your website" aria-label="Your website" maxlength="200" required>
-<button class="btn" type="button" id="next">Next</button></fieldset>
-<fieldset id="s2" hidden><p>Step 2 of 2: your tracking</p>
-<select name="goal" aria-label="Main goal" required><option value="">What do you want more of?</option><option>Leads</option><option>Sales</option><option>Bookings</option></select>
-<input type="hidden" name="channel"><div class="picks" role="group" aria-labelledby="chq"><p id="chq">Where do you advertise? Pick all that apply</p><label class="tick"><input type="checkbox" class="ch" value="Meta">Meta</label><label class="tick"><input type="checkbox" class="ch" value="Google">Google</label><label class="tick"><input type="checkbox" class="ch" value="TikTok">TikTok</label><label class="tick"><input type="checkbox" class="ch" value="Other">Other</label><label class="tick"><input type="checkbox" class="ch" value="Not yet">Not yet</label></div>
-<select name="spend" aria-label="Monthly ad spend" required><option value="">Monthly ad spend</option><option>Nothing yet</option><option>Under £500</option><option>£500 to £2,000</option><option>£2,000 to £10,000</option><option>Over £10,000</option></select>
-<textarea name="problem" rows="3" maxlength="1000" placeholder="What's going wrong with your tracking?" aria-label="What is going wrong" required></textarea>
-<label class="tick"><input type="checkbox" name="marketing" value="yes">Email me occasional tracking tips</label>
-<button class="btn" id="send">Book my free call</button></fieldset>
-<p style="margin:0;font-size:14px">Your details are used to reply to you. <a href="privacy.html">Privacy</a></p></form>
-<div id="done" hidden><h2 id="dh"></h2><p id="dp"></p><a class="btn" id="book">Book your call</a></div></section>
+<section class="rv" id="reach"><h2>Let’s <em>talk</em></h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p><div class="two"><a class="btn" href="#check">Book your free call</a><a class="btn alt" href="quiz.html">Not sure? Take the quiz</a></div></section><section class="light rv qs" id="check"><span class="kick" style="color:#6b6264">Free tracking check</span><h2>What do you want <em>more of</em>?</h2><p>Tap one to start. A few quick questions, tips as you go, then book your free call.</p><div class="st-chips"><a class="st-chip" href="start.html?goal=Leads&amp;service=Cookie%20consent">Leads</a><a class="st-chip" href="start.html?goal=Sales&amp;service=Cookie%20consent">Sales</a><a class="st-chip" href="start.html?goal=Bookings&amp;service=Cookie%20consent">Bookings</a><a class="st-chip" href="start.html?goal=App%20installs&amp;service=Cookie%20consent">App installs</a></div><p class="qs-note">Takes about a minute. <a href="start.html?service=Cookie%20consent">Or start the check</a></p></section>
 </main>
 <footer class="w"><p class="slg">Stop guessing. Start knowing.</p><p>Your data, put to work.</p><p><button class="lnk" id="cookie-settings" type="button">Cookie settings</button> · <a href="privacy.html">Privacy</a></p><p><a href="mailto:d3signalanddata@gmail.com">d3signalanddata@gmail.com</a> · London, UK</p>
 </footer>
 <script src="site.js"></script>
 <script src="effects.js"></script>
+<script src="start.js"></script>
 </body>
 </html>
