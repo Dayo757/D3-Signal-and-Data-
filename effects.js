@@ -8,23 +8,23 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const fx=fine&&!reduce;
 if(fx)doc.classList.add('fx-fine');
-const page=(location.pathname.split('/').pop()||'index.html');
+const page=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'');
 
 /* ---------- Services dropdown, built from the links already in .menu ---------- */
 const menu=document.querySelector('.menu');
 if(menu){
   const links=[...menu.querySelectorAll('a')];
-  const home=links.find(a=>/(^|\/)index\.html$/.test(a.getAttribute('href')));
+  const home=links.find(a=>a.getAttribute('href')==='/');
   const svc=links.filter(a=>a!==home);
   const INFO={
-    'tag-manager.html':['Google Tag Manager','One container for all your tags'],
-    'analytics.html':['GA4 analytics','Set up around your goals'],
-    'pixels.html':['Meta and TikTok pixels','So ads learn from real results'],
-    'app-tracking.html':['App tracking','Firebase and install tracking'],
-    'server-side.html':['Server-side tracking','Optional add-on'],
-    'customer-data.html':['Customer data and CDPs','What you collect and where it goes'],
-    'consent.html':['Cookie consent','Tags that respect each choice'],
-    'lead-automation.html':['Lead capture and auto-replies','Instant replies and booking links']};
+    'tag-manager':['Google Tag Manager','One container for all your tags'],
+    'analytics':['GA4 analytics','Set up around your goals'],
+    'pixels':['Meta and TikTok pixels','So ads learn from real results'],
+    'app-tracking':['App tracking','Firebase and install tracking'],
+    'server-side':['Server-side tracking','Optional add-on'],
+    'customer-data':['Customer data and CDPs','What you collect and where it goes'],
+    'consent':['Cookie consent','Tags that respect each choice'],
+    'lead-automation':['Lead capture and auto-replies','Instant replies and booking links']};
   if(home&&svc.length){
     const onSvc=svc.some(a=>a.hasAttribute('aria-current'));
     const dd=document.createElement('div');dd.className='dd';
@@ -36,13 +36,13 @@ if(menu){
       if(i){a.textContent=i[0];const s=document.createElement('small');s.textContent=i[1];a.append(s)}
       li.append(a);ul.append(li)});
     dd.append(btn,ul);
-    const quiz=document.createElement('a');quiz.href='quiz.html';quiz.textContent='Quiz';
-    if(page==='quiz.html')quiz.setAttribute('aria-current','page');
+    const quiz=document.createElement('a');quiz.href='quiz';quiz.textContent='Quiz';
+    if(page==='quiz')quiz.setAttribute('aria-current','page');
     menu.replaceChildren(home,dd,quiz);
-    if(page!=='book.html'){
+    if(page!=='book'){
       const chk=document.getElementById('check');
       const cta=document.createElement('a');cta.className='dd-cta';cta.textContent='Book a call';
-      cta.href='book.html';
+      cta.href='book';
       menu.append(cta);
     }
     menu.classList.add('dd-on');menu.setAttribute('role','navigation');menu.setAttribute('aria-label','Main');
@@ -147,10 +147,10 @@ document.addEventListener('mouseout',e=>{if(!e.relatedTarget)ring.classList.remo
 })();
 
 /* ---------- Floating "Book a call": shows after the top, fades while you scroll, hides near the form and footer ---------- */
-(()=>{if(/book\.html$/.test(location.pathname))return;
+(()=>{if(/\/book(\.html)?$/.test(location.pathname))return;
   const chk=document.getElementById('check');
   const fc=document.createElement('a');fc.className='btn float-cta';fc.textContent='Book a call';
-  fc.href='book.html';document.body.append(fc);
+  fc.href='book';document.body.append(fc);
   const hero=document.querySelector('header.w:not(.hero)');let past=false,near=false,t=0;
   const sync=()=>fc.classList.toggle('show',past&&!near);
   if(hero)new IntersectionObserver(es=>{past=!es[0].isIntersecting;sync()}).observe(hero);else{past=true;sync()}

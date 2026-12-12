@@ -123,7 +123,7 @@ const contact=box=>{
  const pl=S.channel.filter(x=>x!=='Other'&&x!=='Not yet');
  lab.append(cb,document.createTextNode('Also email me tracking updates'+(pl.length?' for '+pl.join(', '):'')+'. About once a month, unsubscribe any time.'));box.append(lab);
  const send=el('button','btn st-go cont','Get my free call');send.type='submit';send.id='st-send';box.append(send);
- const pp=el('p','st-small');pp.innerHTML='Your details are used to reply to you and prepare for the call. <a href="privacy.html">Privacy</a>';box.append(pp)};
+ const pp=el('p','st-small');pp.innerHTML='Your details are used to reply to you and prepare for the call. <a href="privacy">Privacy</a>';box.append(pp)};
 
 form.onsubmit=async e=>{e.preventDefault();
  const ins=[...form.querySelectorAll('.st-step input[required]')];if(!ins.every(i=>i.reportValidity()))return;
@@ -143,7 +143,7 @@ const finish=(sent,first)=>{fill.style.width='100%';
  [...form.children].forEach(c=>{if(!c.classList.contains('hp'))c.remove()});
  const box=el('div','st-step st-done');
  if(sent){box.append(el('h2','','Thanks'+(first?', '+first.slice(0,40):'')+'. Got it.'),el('p','','Your snapshot is on this page. Pick a time and we will go through it on the call, with a look at your actual setup.'));
-  const a=el('a','btn','Pick a time for your call');a.id='book';a.href=typeof BOOKING_URL==='string'?BOOKING_URL:'book.html';box.append(a)}
+  const a=el('a','btn','Pick a time for your call');a.id='book';a.href=typeof BOOKING_URL==='string'?BOOKING_URL:'book';box.append(a)}
  else{box.append(el('h2','','That did not send'),el('p','','Please email me instead and I will reply the same day.'));
   const a=el('a','btn','Email me');a.id='book';a.href='mailto:d3signalanddata@gmail.com';box.append(a)}
  form.append(box);requestAnimationFrame(()=>box.classList.add('in'));
