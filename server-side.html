@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Server-side tracking | D3 Signal and Data</title>
+<title>Server-side tracking and Meta Conversions API | D3 Signal and Data</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="effects.css">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="D3 Signal and Data">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Server-side tracking | D3 Signal and Data">
+<meta property="og:title" content="Server-side tracking and Meta Conversions API | D3 Signal and Data">
 <meta property="og:description" content="Server-side tracking and Conversions API setup. A second route for your data that helps when browsers block tags. Book a free call.">
 <meta property="og:url" content="https://d3signal.uk/server-side.html">
 <meta property="og:image" content="https://d3signal.uk/og-image.png">
@@ -28,12 +28,14 @@ gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user
 (function(){try{var s=JSON.parse(localStorage.getItem('d3consent')||'null');if(s&&s.v===1&&Date.now()-s.t<15552000000){gtag('consent','update',{analytics_storage:s.a?'granted':'denied',ad_storage:s.m?'granted':'denied',ad_user_data:s.m?'granted':'denied',ad_personalization:s.m?'granted':'denied'})}}catch(e){}})();
 </script>
 
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://d3signal.uk/server-side.html#service","name":"Server-side tracking and Meta Conversions API setup","serviceType":"Server-side tracking and Meta Conversions API setup","url":"https://d3signal.uk/server-side.html","provider":{"@id":"https://d3signal.uk/#business"},"areaServed":[{"@type":"City","name":"London"},{"@type":"Country","name":"United Kingdom"}]},{"@type":"FAQPage","@id":"https://d3signal.uk/server-side.html#faq","mainEntity":[{"@type":"Question","name":"What is the Meta Conversions API?","acceptedAnswer":{"@type":"Answer","text":"It sends events to Meta from a server instead of only from the visitor's browser. Used with the pixel, it gives Meta more complete data."}},{"@type":"Question","name":"How much does server hosting cost?","acceptedAnswer":{"@type":"Answer","text":"It depends on your traffic. Small sites often pay very little. I explain the costs before you start."}},{"@type":"Question","name":"Can you set this up for TikTok and Google Ads too?","acceptedAnswer":{"@type":"Answer","text":"Yes. The same server container can send events to several platforms."}}]}]}</script>
 </head>
 <body>
 <header class="w hero"><nav><a href="index.html" aria-label="D3 Signal and Data home"><img class="logo" src="logo.svg" alt="D3 Signal and Data" height="40"></a></nav></header>
 <div class="menu"><a href="index.html">Home</a><a href="tag-manager.html">Tag Manager</a><a href="analytics.html">GA4</a><a href="pixels.html">Pixels</a><a href="app-tracking.html">Apps</a><a href="server-side.html" aria-current="page">Server-side</a><a href="customer-data.html">Customer data</a><a href="consent.html">Consent</a><a href="lead-automation.html">Auto replies</a></div>
-<header class="w"><h1>A second route for <em>your data</em></h1><p>An optional add-on that sends events from a server as well as the browser.</p><a class="btn" href="#check">Book a free call</a></header>
+<header class="w"><h1><span class="kick">Server-side tracking and Meta CAPI</span>A second route for <em>your data</em></h1><p>An optional add-on that sends events from a server as well as the browser.</p><a class="btn" href="#check">Book a free call</a></header>
 <main class="w"><section><h2 class="rv">How it <em>works</em></h2><ul class="flow"><li class="rv">Purchase on your site</li><li class="rv">Browser sends it</li><li class="rv">Your server sends it too</li><li class="rv">Shared ID: counted once</li></ul></section><section><h2 class="rv">What you <em>get</em></h2><div class="card rv"><h3>A server-side Tag Manager container</h3></div><div class="card rv"><h3>Meta Conversions API alongside the pixel</h3></div><div class="card rv"><h3>De-duplication checks</h3></div><p class="rv">Good to know: Server hosting can cost extra each month, and visitors’ consent choices still apply.</p></section><section><h2 class="rv">Does it skip <em>cookie consent?</em></h2><p class="rv">No. Moving tracking to a server does not remove the need for consent. If a visitor says no, their events are not sent to ad platforms, from the browser or from the server.</p><div class="card rv"><h3>What it does help with</h3><p>Less data lost to ad blockers and browser limits, more control over what each platform receives, and better matching for visitors who said yes.</p></div><div class="card rv"><h3>How I set it up</h3><p>The visitor’s choice is passed to your server, and each tag checks it before sending anything.</p></div><p class="rv">This is technical setup, not legal advice.</p></section>
+<section><h2 class="rv">Problems I <em>fix</em></h2><div class="card rv"><h3>Events lost to ad blockers and browser limits</h3><p>Some browsers block or shorten tracking, so ad platforms see fewer conversions than really happened.</p></div><div class="card rv"><h3>Leads counted twice</h3><p>The pixel and the Conversions API both send the same lead without a shared event ID.</p></div><div class="card rv"><h3>Low event match quality in Meta</h3><p>Meta cannot match events to people, so your ads learn less from each conversion.</p></div></section><section><h2 class="rv"><em>FAQs</em></h2><details class="rv"><summary>What is the Meta Conversions API?</summary><p>It sends events to Meta from a server instead of only from the visitor's browser. Used with the pixel, it gives Meta more complete data.</p></details><details class="rv"><summary>How much does server hosting cost?</summary><p>It depends on your traffic. Small sites often pay very little. I explain the costs before you start.</p></details><details class="rv"><summary>Can you set this up for TikTok and Google Ads too?</summary><p>Yes. The same server container can send events to several platforms.</p></details></section><section><h2 class="rv">Works well <em>with</em></h2><p class="rv">See <a href="case-study-server-side.html">how I set up server-side tracking and Meta CAPI on this site</a>. It works alongside your <a href="pixels.html">Meta and TikTok pixels</a> and your <a href="consent.html">cookie consent</a> setup.</p></section>
 <section class="rv" id="reach"><h2>Let’s <em>talk</em></h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p><div class="two"><a class="btn" href="#check">Book your free call</a><a class="btn alt" href="quiz.html">Not sure? Take the quiz</a></div></section><section class="light rv" id="check"><h2>Book your free call</h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p>
 <form id="f"><input type="hidden" name="service" value="Server-side tracking"><input class="hp" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true">
 <fieldset id="s1"><p>Step 1 of 2: about you</p>
@@ -51,7 +53,7 @@ gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user
 <p style="margin:0;font-size:14px">Your details are used to reply to you. <a href="privacy.html">Privacy</a></p></form>
 <div id="done" hidden><h2 id="dh"></h2><p id="dp"></p><a class="btn" id="book">Book your call</a></div></section>
 </main>
-<footer class="w"><p class="slg">Stop guessing. Start knowing.</p><p>Your data, put to work.</p><p><button class="lnk" id="cookie-settings" type="button">Cookie settings</button> · <a href="privacy.html">Privacy</a></p>
+<footer class="w"><p class="slg">Stop guessing. Start knowing.</p><p>Your data, put to work.</p><p><button class="lnk" id="cookie-settings" type="button">Cookie settings</button> · <a href="privacy.html">Privacy</a></p><p><a href="mailto:d3signalanddata@gmail.com">d3signalanddata@gmail.com</a> · London, UK</p>
 </footer>
 <script src="site.js"></script>
 <script src="effects.js"></script>
