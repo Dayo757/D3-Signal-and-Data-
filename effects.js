@@ -154,7 +154,7 @@ document.addEventListener('mouseout',e=>{if(!e.relatedTarget)ring.classList.remo
   const hero=document.querySelector('header.w:not(.hero)');let past=false,near=false,t=0;
   const sync=()=>fc.classList.toggle('show',past&&!near);
   if(hero)new IntersectionObserver(es=>{past=!es[0].isIntersecting;sync()}).observe(hero);else{past=true;sync()}
-  const ends=[chk,document.querySelector('footer'),document.getElementById('quiz')].filter(Boolean);const seen=new Set();
+  const ends=[chk,document.querySelector('footer'),document.getElementById('quiz'),document.getElementById('sf')].filter(Boolean);const seen=new Set();
   const io2=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));near=seen.size>0;sync()});ends.forEach(el=>io2.observe(el));
   addEventListener('scroll',()=>{fc.classList.add('dim');clearTimeout(t);t=setTimeout(()=>fc.classList.remove('dim'),700)},{passive:true});
 })();
