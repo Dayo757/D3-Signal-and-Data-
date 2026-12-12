@@ -1,0 +1,64 @@
+/* start.css: the Free tracking check page (start.html) and the quick-start box on other pages. */
+
+/* ---------- Layout: questions + live snapshot ---------- */
+.st-hero h1{font-size:clamp(36px,9.5vw,76px);margin:18px 0 14px}.st-hero p{margin-bottom:0}
+.st-wrap{padding-top:40px;display:grid;gap:22px;text-align:left}
+.st-bar{height:6px;border-radius:99px;background:#2c2326;overflow:hidden}
+.st-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8120c,#ff6a3d);border-radius:inherit;box-shadow:0 0 18px #e8120c;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.st-q{display:block;background:#fff;color:#141012;border-radius:34px;padding:30px 24px;box-shadow:0 30px 80px #e8120c22;min-height:320px}
+.st-q h2{font-size:28px;margin:0 0 18px}.st-q h3{font-size:19px;margin:26px 0 12px}
+.st-q .hint{margin:-10px 0 14px;color:#6b6264}
+.st-q p{color:#6b6264}
+.st-step{display:grid;gap:12px;opacity:0;transform:translateX(30px);transition:opacity .45s,transform .55s cubic-bezier(.22,1,.36,1)}
+.st-step.in{opacity:1;transform:none}
+.st-step>.qn{margin:0}
+.st-g h2,.st-g h3{margin-top:0}.st-g+.st-g{margin-top:10px}
+
+/* ---------- Chips ---------- */
+.st-chips{display:flex;flex-wrap:wrap;gap:10px}
+.st-chip{font:600 16px 'Plus Jakarta Sans',system-ui,sans-serif;color:#141012;background:#f4f0f1;border:2px solid #e8e2e3;border-radius:99px;padding:12px 18px;cursor:pointer;
+  opacity:0;animation:st-pop .5s cubic-bezier(.22,1.4,.36,1) both;animation-delay:calc(var(--n,0)*45ms);transition:background .2s,border-color .2s,color .2s,transform .2s}
+.st-chip:hover{border-color:#e8120c}
+.st-chip:active{transform:scale(.95)}
+.st-chip.sel{background:#e8120c;border-color:#e8120c;color:#fff;box-shadow:0 8px 24px #e8120c55}
+.st-chip.sel::before{content:"✓ "}
+@keyframes st-pop{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+.st-go{margin-top:10px;width:100%}.st-go:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.st-back{background:none!important;border:0!important;color:#6b6264!important;text-decoration:underline;width:auto!important;margin:0 auto;padding:8px!important}
+.st-txt{border-radius:24px}
+.st-small{font-size:14px;margin:4px 0 0}.st-small a{color:#141012}
+.st-done{text-align:center}.st-done .btn{justify-self:center}
+
+/* ---------- Live snapshot ---------- */
+.st-snap{background:linear-gradient(160deg,#211a1c,#171214);border:1px solid #2c2326;border-radius:30px;padding:26px 22px;position:relative;overflow:hidden}
+.st-snap::before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-90px;background:radial-gradient(#e8120c44,transparent 70%);animation:glow 6s ease-in-out infinite;pointer-events:none}
+.st-snap h2{font-size:22px;margin:0 0 14px}
+.st-empty{margin:0;font-size:15px}.st-snap.has .st-empty{display:none}
+#st-tips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#st-tips li{background:#0c0a0b;border:1px solid #2c2326;border-left:3px solid #e8120c;border-radius:16px;padding:12px 14px;animation:st-tip .55s cubic-bezier(.22,1,.36,1) both;transition:opacity .3s,transform .3s}
+#st-tips li.out{opacity:0;transform:translateX(-12px)}
+#st-tips b{display:block;font-size:15px;margin-bottom:2px}
+#st-tips p{margin:0;font-size:14px;line-height:1.5}
+@keyframes st-tip{from{opacity:0;transform:translateY(14px) scale(.96);border-left-color:#fff}}
+
+/* newest tip strip, phones only */
+.st-latest{display:flex;flex-direction:column;gap:2px;background:#1d1719;border:1px solid #2c2326;border-left:3px solid #e8120c;border-radius:16px;padding:10px 14px;color:#fff;text-decoration:none;font-size:14px}
+.st-latest[hidden]{display:none}.st-latest span{color:#c4bbbd;font-size:13px}
+.st-latest.pop{animation:st-tip .55s cubic-bezier(.22,1,.36,1)}
+
+@media (min-width:900px){
+.st-latest{display:none!important}
+.st-wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;max-width:1000px;margin:0 auto}
+.st-bar{grid-column:1/-1}
+.st-q{padding:40px 38px}
+.st-snap{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}
+}
+
+/* ---------- Quick-start box (other pages) ---------- */
+.qs h2{margin-bottom:14px}
+.qs .st-chips{justify-content:center;margin:6px 0 18px}
+.qs a.st-chip{text-decoration:none;opacity:1;animation:none}
+.qs .qs-note{font-size:14px;margin:0}
+.qs .qs-note a{color:#141012}
+
+@media (prefers-reduced-motion:reduce){.st-step,.st-chip,#st-tips li{animation:none;opacity:1;transform:none;transition:none}}

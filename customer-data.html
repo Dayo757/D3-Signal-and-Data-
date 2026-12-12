@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="effects.css">
+<link rel="stylesheet" href="start.css">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -36,26 +37,12 @@ gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user
 <header class="w"><h1><span class="kick">Customer data and CDP setup</span>Your data, <em>in one place</em></h1><p>Plan what you collect, where it is stored and how your tools use it.</p><a class="btn" href="#check">Book a free call</a></header>
 <main class="w"><section><h2 class="rv">How it <em>works</em></h2><ul class="flow"><li class="rv">Visitor acts on your site</li><li class="rv">Data layer captures it</li><li class="rv">CDP joins it to one profile</li><li class="rv">Sent to your ad and email tools</li></ul></section><section><h2 class="rv">What you <em>get</em></h2><div class="card rv"><h3>A data plan: what to collect, why and who can see it</h3></div><div class="card rv"><h3>Events and a data layer set up on your site</h3></div><div class="card rv"><h3>Your sources connected to a CDP tool or a data warehouse</h3></div><div class="card rv"><h3>Consent checked before anything is stored</h3></div><p class="rv">Good to know: I set up and connect established tools. I am not building a CDP from scratch. Storing personal data brings UK GDPR duties, so your privacy policy needs to match.</p></section>
 <section><h2 class="rv">Problems I <em>fix</em></h2><div class="card rv"><h3>Customer data spread across tools</h3><p>Your site, CRM, email tool and ad platforms each hold part of the picture.</p></div><div class="card rv"><h3>No clear plan for what to collect</h3><p>Data is collected because a tool allows it, not because you need it.</p></div><div class="card rv"><h3>Unsure what UK GDPR allows</h3><p>It is not clear what consent you need before storing or sharing personal data.</p></div></section><section><h2 class="rv"><em>FAQs</em></h2><details class="rv"><summary>Do I need a CDP?</summary><p>Not always. Many small businesses only need a clean data layer and a CRM. I tell you honestly which one fits.</p></details><details class="rv"><summary>Which CDP tools do you work with?</summary><p>I set up and connect established tools rather than building one from scratch. We pick one on the call.</p></details><details class="rv"><summary>Is this legal advice?</summary><p>No. I handle the technical setup. Check your privacy policy and legal duties with a specialist.</p></details></section><section><h2 class="rv">Works well <em>with</em></h2><p class="rv">Customer data works best with clean <a href="analytics.html">GA4 events</a> and proper <a href="consent.html">consent</a>.</p></section>
-<section class="rv" id="reach"><h2>Let’s <em>talk</em></h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p><div class="two"><a class="btn" href="#check">Book your free call</a><a class="btn alt" href="quiz.html">Not sure? Take the quiz</a></div></section><section class="light rv" id="check"><h2>Book your free call</h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p>
-<form id="f"><input type="hidden" name="service" value="Customer data and CDPs"><input class="hp" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true">
-<fieldset id="s1"><p>Step 1 of 2: about you</p>
-<input name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="80" required>
-<input name="email" type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" maxlength="120" required>
-<input name="website" placeholder="Your website" aria-label="Your website" maxlength="200" required>
-<button class="btn" type="button" id="next">Next</button></fieldset>
-<fieldset id="s2" hidden><p>Step 2 of 2: your tracking</p>
-<select name="goal" aria-label="Main goal" required><option value="">What do you want more of?</option><option>Leads</option><option>Sales</option><option>Bookings</option></select>
-<input type="hidden" name="channel"><div class="picks" role="group" aria-labelledby="chq"><p id="chq">Where do you advertise? Pick all that apply</p><label class="tick"><input type="checkbox" class="ch" value="Meta">Meta</label><label class="tick"><input type="checkbox" class="ch" value="Google">Google</label><label class="tick"><input type="checkbox" class="ch" value="TikTok">TikTok</label><label class="tick"><input type="checkbox" class="ch" value="Other">Other</label><label class="tick"><input type="checkbox" class="ch" value="Not yet">Not yet</label></div>
-<select name="spend" aria-label="Monthly ad spend" required><option value="">Monthly ad spend</option><option>Nothing yet</option><option>Under £500</option><option>£500 to £2,000</option><option>£2,000 to £10,000</option><option>Over £10,000</option></select>
-<textarea name="problem" rows="3" maxlength="1000" placeholder="What's going wrong with your tracking?" aria-label="What is going wrong" required></textarea>
-<label class="tick"><input type="checkbox" name="marketing" value="yes">Email me occasional tracking tips</label>
-<button class="btn" id="send">Book my free call</button></fieldset>
-<p style="margin:0;font-size:14px">Your details are used to reply to you. <a href="privacy.html">Privacy</a></p></form>
-<div id="done" hidden><h2 id="dh"></h2><p id="dp"></p><a class="btn" id="book">Book your call</a></div></section>
+<section class="rv" id="reach"><h2>Let’s <em>talk</em></h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p><div class="two"><a class="btn" href="#check">Book your free call</a><a class="btn alt" href="quiz.html">Not sure? Take the quiz</a></div></section><section class="light rv qs" id="check"><span class="kick" style="color:#6b6264">Free tracking check</span><h2>What do you want <em>more of</em>?</h2><p>Tap one to start. A few quick questions, tips as you go, then book your free call.</p><div class="st-chips"><a class="st-chip" href="start.html?goal=Leads&amp;service=Customer%20data%20and%20CDPs">Leads</a><a class="st-chip" href="start.html?goal=Sales&amp;service=Customer%20data%20and%20CDPs">Sales</a><a class="st-chip" href="start.html?goal=Bookings&amp;service=Customer%20data%20and%20CDPs">Bookings</a><a class="st-chip" href="start.html?goal=App%20installs&amp;service=Customer%20data%20and%20CDPs">App installs</a></div><p class="qs-note">Takes about a minute. <a href="start.html?service=Customer%20data%20and%20CDPs">Or start the check</a></p></section>
 </main>
 <footer class="w"><p class="slg">Stop guessing. Start knowing.</p><p>Your data, put to work.</p><p><button class="lnk" id="cookie-settings" type="button">Cookie settings</button> · <a href="privacy.html">Privacy</a></p><p><a href="mailto:d3signalanddata@gmail.com">d3signalanddata@gmail.com</a> · London, UK</p>
 </footer>
 <script src="site.js"></script>
 <script src="effects.js"></script>
+<script src="start.js"></script>
 </body>
 </html>
