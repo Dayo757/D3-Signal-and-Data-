@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>App tracking | D3 Signal and Data</title>
+<title>Firebase app tracking setup | D3 Signal and Data</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="effects.css">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="D3 Signal and Data">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="App tracking | D3 Signal and Data">
+<meta property="og:title" content="Firebase app tracking setup | D3 Signal and Data">
 <meta property="og:description" content="Mobile app tracking with Firebase, connected to your ad and messaging tools. Know what happens inside your app. Book a free call.">
 <meta property="og:url" content="https://d3signal.uk/app-tracking.html">
 <meta property="og:image" content="https://d3signal.uk/og-image.png">
@@ -28,12 +28,14 @@ gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user
 (function(){try{var s=JSON.parse(localStorage.getItem('d3consent')||'null');if(s&&s.v===1&&Date.now()-s.t<15552000000){gtag('consent','update',{analytics_storage:s.a?'granted':'denied',ad_storage:s.m?'granted':'denied',ad_user_data:s.m?'granted':'denied',ad_personalization:s.m?'granted':'denied'})}}catch(e){}})();
 </script>
 
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://d3signal.uk/app-tracking.html#service","name":"Firebase mobile app tracking setup","serviceType":"Firebase mobile app tracking setup","url":"https://d3signal.uk/app-tracking.html","provider":{"@id":"https://d3signal.uk/#business"},"areaServed":[{"@type":"City","name":"London"},{"@type":"Country","name":"United Kingdom"}]},{"@type":"FAQPage","@id":"https://d3signal.uk/app-tracking.html#faq","mainEntity":[{"@type":"Question","name":"Can you use Google Tag Manager for my app?","acceptedAnswer":{"@type":"Answer","text":"Apps work differently from websites. I use Firebase and a measurement partner instead, with a plan your developer can follow."}},{"@type":"Question","name":"Do you write the app code?","acceptedAnswer":{"@type":"Answer","text":"No. I write the tracking plan and check the results. Your developer adds the code."}},{"@type":"Question","name":"Do I need AppsFlyer?","acceptedAnswer":{"@type":"Answer","text":"If you run app install ads on several platforms, a measurement partner such as AppsFlyer makes attribution much clearer."}}]}]}</script>
 </head>
 <body>
 <header class="w hero"><nav><a href="index.html" aria-label="D3 Signal and Data home"><img class="logo" src="logo.svg" alt="D3 Signal and Data" height="40"></a></nav></header>
 <div class="menu"><a href="index.html">Home</a><a href="tag-manager.html">Tag Manager</a><a href="analytics.html">GA4</a><a href="pixels.html">Pixels</a><a href="app-tracking.html" aria-current="page">Apps</a><a href="server-side.html">Server-side</a><a href="customer-data.html">Customer data</a><a href="consent.html">Consent</a><a href="lead-automation.html">Auto replies</a></div>
-<header class="w"><h1>Know what happens <em>inside your app</em></h1><p>Apps don’t use Tag Manager the way websites do. I set up tracking with Firebase and connect it to your ad and messaging tools.</p><a class="btn" href="#check">Book a free call</a></header>
+<header class="w"><h1><span class="kick">Firebase app tracking</span>Know what happens <em>inside your app</em></h1><p>Apps don’t use Tag Manager the way websites do. I set up tracking with Firebase and connect it to your ad and messaging tools.</p><a class="btn" href="#check">Book a free call</a></header>
 <main class="w"><section><h2 class="rv">How it <em>works</em></h2><ul class="flow"><li class="rv">Someone installs your app</li><li class="rv">Firebase records what they do</li><li class="rv">The install is matched to the ad</li><li class="rv">Events go to Meta and messaging tools</li></ul></section><section><h2 class="rv">What you <em>get</em></h2><div class="card rv"><h3>A tracking plan: the in-app events that matter, written so your developer can build them</h3></div><div class="card rv"><h3>Firebase set up for your app and checked after release</h3></div><div class="card rv"><h3>Your ad platform linked to an app measurement partner such as AppsFlyer</h3></div><div class="card rv"><h3>Events connected to a messaging tool such as Braze</h3></div><p class="rv">Good to know: Your developer has to add the tracking code and release a new version of the app, so timing depends on your release schedule.</p></section>
+<section><h2 class="rv">Problems I <em>fix</em></h2><div class="card rv"><h3>No idea what users do after install</h3><p>Installs are counted, but sign-ups, purchases and other in-app actions are not.</p></div><div class="card rv"><h3>App events not reaching your ad platform</h3><p>Without a measurement partner such as AppsFlyer, ad platforms cannot see which ads led to which actions.</p></div><div class="card rv"><h3>Developers unsure what to build</h3><p>There is no tracking plan, so events are named differently on iOS and Android, or are missing.</p></div></section><section><h2 class="rv"><em>FAQs</em></h2><details class="rv"><summary>Can you use Google Tag Manager for my app?</summary><p>Apps work differently from websites. I use Firebase and a measurement partner instead, with a plan your developer can follow.</p></details><details class="rv"><summary>Do you write the app code?</summary><p>No. I write the tracking plan and check the results. Your developer adds the code.</p></details><details class="rv"><summary>Do I need AppsFlyer?</summary><p>If you run app install ads on several platforms, a measurement partner such as AppsFlyer makes attribution much clearer.</p></details></section><section><h2 class="rv">Works well <em>with</em></h2><p class="rv">Have a website too? See <a href="tag-manager.html">Google Tag Manager</a> and <a href="pixels.html">Meta and TikTok pixels</a>.</p></section>
 <section class="rv" id="reach"><h2>Let’s <em>talk</em></h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p><div class="two"><a class="btn" href="#check">Book your free call</a><a class="btn alt" href="quiz.html">Not sure? Take the quiz</a></div></section><section class="light rv" id="check"><h2>Book your free call</h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p>
 <form id="f"><input type="hidden" name="service" value="App tracking"><input class="hp" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true">
 <fieldset id="s1"><p>Step 1 of 2: about you</p>
@@ -51,7 +53,7 @@ gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user
 <p style="margin:0;font-size:14px">Your details are used to reply to you. <a href="privacy.html">Privacy</a></p></form>
 <div id="done" hidden><h2 id="dh"></h2><p id="dp"></p><a class="btn" id="book">Book your call</a></div></section>
 </main>
-<footer class="w"><p class="slg">Stop guessing. Start knowing.</p><p>Your data, put to work.</p><p><button class="lnk" id="cookie-settings" type="button">Cookie settings</button> · <a href="privacy.html">Privacy</a></p>
+<footer class="w"><p class="slg">Stop guessing. Start knowing.</p><p>Your data, put to work.</p><p><button class="lnk" id="cookie-settings" type="button">Cookie settings</button> · <a href="privacy.html">Privacy</a></p><p><a href="mailto:d3signalanddata@gmail.com">d3signalanddata@gmail.com</a> · London, UK</p>
 </footer>
 <script src="site.js"></script>
 <script src="effects.js"></script>

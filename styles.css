@@ -5,6 +5,7 @@ body{margin:0;background:#0c0a0b;color:#fff;font:17px/1.55 'Plus Jakarta Sans',s
 h1{font-size:clamp(42px,11vw,66px);line-height:1.06;letter-spacing:-.035em;margin:38px 0 18px}
 h2{font-size:32px;letter-spacing:-.025em;line-height:1.15;margin:0 0 26px}
 em{font-style:normal;color:#ff3b30}p{color:#c4bbbd;margin:0 0 24px}
+.kick{display:block;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;color:#c4bbbd;margin:0 0 14px}details a{color:#ff3b30}
 nav{padding-top:22px;font-weight:800}
 .btn{display:inline-block;background:#e8120c;color:#fff;font:800 17px 'Plus Jakarta Sans',system-ui,sans-serif;padding:17px 30px;border:0;border-radius:99px;text-decoration:none;cursor:pointer;box-shadow:0 10px 36px #e8120c66;transition:transform .2s}
 .btn:active{transform:scale(.95)}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meta and TikTok pixels | D3 Signal and Data</title>
+<title>Meta Pixel and TikTok Pixel setup | D3 Signal and Data</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="effects.css">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="D3 Signal and Data">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Meta and TikTok pixels | D3 Signal and Data">
+<meta property="og:title" content="Meta Pixel and TikTok Pixel setup | D3 Signal and Data">
 <meta property="og:description" content="Meta Pixel and TikTok Pixel setup so your ads can learn from what people do on your site. Done properly, with consent. Book a free call.">
 <meta property="og:url" content="https://d3signal.uk/pixels.html">
 <meta property="og:image" content="https://d3signal.uk/og-image.png">
@@ -28,12 +28,14 @@ gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user
 (function(){try{var s=JSON.parse(localStorage.getItem('d3consent')||'null');if(s&&s.v===1&&Date.now()-s.t<15552000000){gtag('consent','update',{analytics_storage:s.a?'granted':'denied',ad_storage:s.m?'granted':'denied',ad_user_data:s.m?'granted':'denied',ad_personalization:s.m?'granted':'denied'})}}catch(e){}})();
 </script>
 
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://d3signal.uk/pixels.html#service","name":"Meta Pixel and TikTok Pixel setup","serviceType":"Meta Pixel and TikTok Pixel setup","url":"https://d3signal.uk/pixels.html","provider":{"@id":"https://d3signal.uk/#business"},"areaServed":[{"@type":"City","name":"London"},{"@type":"Country","name":"United Kingdom"}]},{"@type":"FAQPage","@id":"https://d3signal.uk/pixels.html#faq","mainEntity":[{"@type":"Question","name":"Do I still need a pixel with the Conversions API?","acceptedAnswer":{"@type":"Answer","text":"Yes. Meta recommends using both. The pixel and the Conversions API send the same events with a shared ID, so each one is counted once."}},{"@type":"Question","name":"Can you check my pixel is working?","acceptedAnswer":{"@type":"Answer","text":"Yes. I test every event in Meta Events Manager and TikTok Events Manager before handing over."}},{"@type":"Question","name":"Will the pixel run if a visitor declines cookies?","acceptedAnswer":{"@type":"Answer","text":"No. Marketing tags stay off until a visitor accepts them."}}]}]}</script>
 </head>
 <body>
 <header class="w hero"><nav><a href="index.html" aria-label="D3 Signal and Data home"><img class="logo" src="logo.svg" alt="D3 Signal and Data" height="40"></a></nav></header>
 <div class="menu"><a href="index.html">Home</a><a href="tag-manager.html">Tag Manager</a><a href="analytics.html">GA4</a><a href="pixels.html" aria-current="page">Pixels</a><a href="app-tracking.html">Apps</a><a href="server-side.html">Server-side</a><a href="customer-data.html">Customer data</a><a href="consent.html">Consent</a><a href="lead-automation.html">Auto replies</a></div>
-<header class="w"><h1>Help your ads <em>learn</em></h1><p>Pixels tell Meta and TikTok what people do on your site, from browsing to buying, so your ads can optimise for what matters to you.</p><a class="btn" href="#check">Book a free call</a></header>
+<header class="w"><h1><span class="kick">Meta and TikTok pixel setup</span>Help your ads <em>learn</em></h1><p>Pixels tell Meta and TikTok what people do on your site, from browsing to buying, so your ads can optimise for what matters to you.</p><a class="btn" href="#check">Book a free call</a></header>
 <main class="w"><section><h2 class="rv">How it <em>works</em></h2><ul class="flow"><li class="rv">Someone clicks your ad</li><li class="rv">The pixel sees what they do</li><li class="rv">Events go back with details like value</li><li class="rv">The platform finds more people like them</li></ul></section><section><h2 class="rv">What you <em>get</em></h2><div class="card rv"><h3>Standard events set up: page views, product views, add to basket, checkout and purchase</h3></div><div class="card rv"><h3>Lead events for forms, calls, bookings and sign-ups</h3></div><div class="card rv"><h3>Custom events for things specific to you, such as video views, scroll depth or button clicks</h3></div><div class="card rv"><h3>Details attached to events, such as order value, currency and product</h3></div><div class="card rv"><h3>Audiences built from behaviour, such as people who added to basket but did not buy</h3></div><div class="card rv"><h3>Testing in each platform’s event tools</h3></div><p class="rv">Good to know: Which events matter depends on your business, and I will agree that with you first. Audiences only include visitors who accepted cookies. A pixel improves the data your ads work with. It does not guarantee more sales.</p></section>
+<section><h2 class="rv">Problems I <em>fix</em></h2><div class="card rv"><h3>Meta shows more leads than your CRM</h3><p>Usually the pixel is firing twice, or a page view is being counted as a lead.</p></div><div class="card rv"><h3>Ads cannot optimise for sales or leads</h3><p>If the pixel only sends page views, Meta and TikTok cannot learn who your best customers are.</p></div><div class="card rv"><h3>Events missing order value</h3><p>Without value and currency, the platforms cannot tell a small order from a big one.</p></div></section><section><h2 class="rv"><em>FAQs</em></h2><details class="rv"><summary>Do I still need a pixel with the Conversions API?</summary><p>Yes. Meta recommends using both. The pixel and the Conversions API send the same events with a shared ID, so each one is counted once.</p></details><details class="rv"><summary>Can you check my pixel is working?</summary><p>Yes. I test every event in Meta Events Manager and TikTok Events Manager before handing over.</p></details><details class="rv"><summary>Will the pixel run if a visitor declines cookies?</summary><p>No. Marketing tags stay off until a visitor accepts them.</p></details></section><section><h2 class="rv">Works well <em>with</em></h2><p class="rv">For data that browsers and ad blockers cannot block, pair your pixel with <a href="server-side.html">server-side tracking and the Conversions API</a>. See <a href="case-study-server-side.html">how I set this up on my own site</a>.</p></section>
 <section class="rv" id="reach"><h2>Let’s <em>talk</em></h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p><div class="two"><a class="btn" href="#check">Book your free call</a><a class="btn alt" href="quiz.html">Not sure? Take the quiz</a></div></section><section class="light rv" id="check"><h2>Book your free call</h2><p>The first call is free. I go through what I find on your current setup and what it needs. Phone or video, whichever suits you.</p>
 <form id="f"><input type="hidden" name="service" value="Meta and TikTok pixels"><input class="hp" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true">
 <fieldset id="s1"><p>Step 1 of 2: about you</p>
@@ -51,7 +53,7 @@ gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user
 <p style="margin:0;font-size:14px">Your details are used to reply to you. <a href="privacy.html">Privacy</a></p></form>
 <div id="done" hidden><h2 id="dh"></h2><p id="dp"></p><a class="btn" id="book">Book your call</a></div></section>
 </main>
-<footer class="w"><p class="slg">Stop guessing. Start knowing.</p><p>Your data, put to work.</p><p><button class="lnk" id="cookie-settings" type="button">Cookie settings</button> · <a href="privacy.html">Privacy</a></p>
+<footer class="w"><p class="slg">Stop guessing. Start knowing.</p><p>Your data, put to work.</p><p><button class="lnk" id="cookie-settings" type="button">Cookie settings</button> · <a href="privacy.html">Privacy</a></p><p><a href="mailto:d3signalanddata@gmail.com">d3signalanddata@gmail.com</a> · London, UK</p>
 </footer>
 <script src="site.js"></script>
 <script src="effects.js"></script>
