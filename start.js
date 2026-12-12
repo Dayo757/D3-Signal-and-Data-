@@ -60,7 +60,7 @@ const tips=()=>{const T=[],add=(id,t,p)=>T.push({id,t,p});
  if(has('ptype','Leads or sales not tracked'))add('nt','Track success, not the button','Count the lead when the form actually sends, so failed sends are not counted.');
  if(has('ptype','Ads not optimising'))add('no','Ads chase the event you send','If you send clicks or page views, the ads find clickers, not buyers.');
  if(has('ptype','Data lost after cookies or iOS'))add('ss','Server-side can help','It can recover some events you are allowed to collect. It does not get around consent.');
- if(has('budget','Under £300'))add('bud','A small budget still works','Start with an audit (from £150) or one fix, such as a single pixel. See the pricing page.');
+ if(has('budget','Under £300'))add('bud','A small budget still works','Start with an audit or one fix, such as a single pixel. I will suggest the best first step on the call.');
  if(has('ptype','Don’t know what’s set up'))add('aud','Start with an audit','A tag audit lists what fires, where and when. It is usually step one.');
  return T};
 
