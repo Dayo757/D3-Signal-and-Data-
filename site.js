@@ -10,8 +10,10 @@ const f=document.getElementById('f');
 if(f){
 const done=(h,p,link,label)=>{f.hidden=true;document.getElementById('done').hidden=false;dh.textContent=h;dp.textContent=p;if(link)book.href=link;book.textContent=label};
 next.onclick=()=>{if([...s1.querySelectorAll('input')].every(i=>i.reportValidity())){s1.hidden=true;s2.hidden=false}};
+f.addEventListener('change',e=>{const x=e.target;if(!x.classList.contains('ch'))return;if(x.checked)f.querySelectorAll('.ch').forEach(y=>{if(y!==x&&(x.value==='Not yet'||y.value==='Not yet'))y.checked=false});f.querySelectorAll('.ch').forEach(y=>y.setCustomValidity(''))});
 f.onsubmit=async e=>{e.preventDefault();
 if(!s1.hidden){next.click();return}
+const ch=[...f.querySelectorAll('.ch:checked')].map(x=>x.value),c0=f.querySelector('.ch');if(c0){if(!ch.length){c0.setCustomValidity('Pick at least one');c0.reportValidity();return}f.elements.channel.value=ch.join(', ')}
 if(!SCRIPT_URL){done('Preview only','Nothing was sent. Once connected, visitors see their booking button here.',BOOKING_URL,'Book your call');return}
 send.disabled=true;send.textContent='Sending...';
 try{const r=await fetch(SCRIPT_URL,{method:'POST',body:new URLSearchParams(new FormData(f))});if(!(await r.json()).ok)throw 0;
@@ -66,6 +68,7 @@ const L=['Start here','Also useful','Worth discussing'];
 qz.innerHTML='<h2>Here’s what I think you need</h2><p>This is based only on your answers. Book your free call and we’ll walk through it together, with a look at your actual setup.</p>'+R.map(r=>'<a class="card" href="'+r.k+'.html"><b class="tier">'+L[r.tier]+'</b><h3>'+NAME[r.k]+'</h3><p>'+r.why+'</p></a>').join('')+'<a class="btn" href="#check" id="go">Book your free call</a>';
 const f=document.getElementById('f');
 f.elements.service.value=R.map(r=>NAME[r.k]).join(', ');
+f.querySelectorAll('.ch').forEach(x=>x.checked=ch.includes(x.value));
 f.elements.problem.value='Quiz answers: '+Q.map((x,n)=>x[1]+': '+[].concat(A[n]).join(', ')).join('. ')+'.';
 chk.querySelector('h2').textContent='Book your free call';
 const sb=document.getElementById('send');if(sb)sb.textContent='Book my free call';

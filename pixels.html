@@ -43,7 +43,7 @@ gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user
 <button class="btn" type="button" id="next">Next</button></fieldset>
 <fieldset id="s2" hidden><p>Step 2 of 2: your tracking</p>
 <select name="goal" aria-label="Main goal" required><option value="">What do you want more of?</option><option>Leads</option><option>Sales</option><option>Bookings</option></select>
-<select name="channel" aria-label="Where you advertise" required><option value="">Where do you advertise?</option><option>Meta</option><option>Google</option><option>TikTok</option><option>More than one</option><option>Not yet</option></select>
+<input type="hidden" name="channel"><div class="picks" role="group" aria-labelledby="chq"><p id="chq">Where do you advertise? Pick all that apply</p><label class="tick"><input type="checkbox" class="ch" value="Meta">Meta</label><label class="tick"><input type="checkbox" class="ch" value="Google">Google</label><label class="tick"><input type="checkbox" class="ch" value="TikTok">TikTok</label><label class="tick"><input type="checkbox" class="ch" value="Other">Other</label><label class="tick"><input type="checkbox" class="ch" value="Not yet">Not yet</label></div>
 <select name="spend" aria-label="Monthly ad spend" required><option value="">Monthly ad spend</option><option>Nothing yet</option><option>Under £500</option><option>£500 to £2,000</option><option>£2,000 to £10,000</option><option>Over £10,000</option></select>
 <textarea name="problem" rows="3" maxlength="1000" placeholder="What's going wrong with your tracking?" aria-label="What is going wrong" required></textarea>
 <label class="tick"><input type="checkbox" name="marketing" value="yes">Email me occasional tracking tips</label>
