@@ -42,7 +42,7 @@ if(menu){
     if(page!=='book.html'){
       const chk=document.getElementById('check');
       const cta=document.createElement('a');cta.className='dd-cta';cta.textContent='Book a call';
-      cta.href=chk&&!chk.hidden?'#check':'index.html#check';
+      cta.href='book.html';
       menu.append(cta);
     }
     menu.classList.add('dd-on');menu.setAttribute('role','navigation');menu.setAttribute('aria-label','Main');
@@ -144,4 +144,17 @@ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx
 document.addEventListener('pointerdown',()=>ring.classList.add('down'));
 document.addEventListener('pointerup',()=>ring.classList.remove('down'));
 document.addEventListener('mouseout',e=>{if(!e.relatedTarget)ring.classList.remove('on')});
+})();
+
+/* ---------- Floating "Book a call": shows after the top, fades while you scroll, hides near the form and footer ---------- */
+(()=>{if(/book\.html$/.test(location.pathname))return;
+  const chk=document.getElementById('check');
+  const fc=document.createElement('a');fc.className='btn float-cta';fc.textContent='Book a call';
+  fc.href='book.html';document.body.append(fc);
+  const hero=document.querySelector('header.w:not(.hero)');let past=false,near=false,t=0;
+  const sync=()=>fc.classList.toggle('show',past&&!near);
+  if(hero)new IntersectionObserver(es=>{past=!es[0].isIntersecting;sync()}).observe(hero);else{past=true;sync()}
+  const ends=[chk,document.querySelector('footer'),document.getElementById('quiz')].filter(Boolean);const seen=new Set();
+  const io2=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));near=seen.size>0;sync()});ends.forEach(el=>io2.observe(el));
+  addEventListener('scroll',()=>{fc.classList.add('dim');clearTimeout(t);t=setTimeout(()=>fc.classList.remove('dim'),700)},{passive:true});
 })();
