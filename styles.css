@@ -170,3 +170,26 @@ section.light{max-width:660px;margin-left:auto;margin-right:auto}
 .card ul{margin:8px 0 0;padding-left:20px;text-align:left}.card li{margin:6px 0}.card ul+p{margin-top:12px}.card a{color:inherit}
 .price{font-size:30px;font-weight:800;color:#fff;margin:8px 0 10px!important;letter-spacing:-.5px}.price small{font-size:15px;font-weight:600;color:#b8aeb0;letter-spacing:0}
 .note{background:#e8120c18;border:1px solid #e8120c66;border-radius:22px;padding:18px 22px;margin:0 auto 24px;max-width:760px;text-align:left;line-height:1.5}.note strong{color:#fff}
+
+/*d3sp: spacing system (8px scale). See DESIGN.md idea: one scale, even heading gaps, shorter lines */
+:root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;--sp-9:96px;--sp-10:128px}
+section{padding-top:var(--sp-9)}
+section>h2,section>h3{margin-bottom:var(--sp-6)}
+section>h2:has(+p){margin-bottom:var(--sp-4)}
+main section>p{max-width:600px;margin-left:auto;margin-right:auto;margin-bottom:var(--sp-7)}
+main section>p:last-child{margin-bottom:0}
+.card{padding:var(--sp-5);margin-bottom:var(--sp-5)}
+.card h3{margin:0 0 var(--sp-3)}
+.card ul{margin-top:0}.card>:last-child{margin-bottom:0}
+details{margin-bottom:var(--sp-3)}
+h1{margin:var(--sp-6) 0 var(--sp-5)}
+h1 .kick{margin-bottom:var(--sp-5)}
+header.w>p{margin-bottom:var(--sp-6)}
+.feed{margin-top:var(--sp-8)}
+@media (min-width:900px){
+section{padding-top:var(--sp-10)}
+.card{padding:var(--sp-6)}
+main section:has(>.card){gap:0 var(--sp-5)}
+main section:has(>.card)>.card{margin-bottom:var(--sp-5);justify-content:flex-start;flex-basis:calc(33.333% - 16px)}
+main section:has(>.card)>p{flex:0 0 100%;max-width:100%;padding-inline:max(0px,calc((100% - 600px)/2))}
+}
