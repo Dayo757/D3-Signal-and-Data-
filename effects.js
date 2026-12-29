@@ -2,6 +2,14 @@
    Separate from site.js on purpose: it never touches tracking, consent, forms or the booking embed.
    Mouse-only effects (magnetic buttons, spotlight, tilt, cursor ring) run only on a real mouse/trackpad,
    and nothing that moves runs when the visitor has asked for reduced motion. */
+/* ---------- LinkedIn: paste your full profile link between the quotes. Empty = no LinkedIn link shows anywhere. ---------- */
+const LINKEDIN='';
+if(/^https:\/\/([a-z]+\.)?linkedin\.com\//.test(LINKEDIN)){
+  const li=t=>{const a=document.createElement('a');a.href=LINKEDIN;a.target='_blank';a.rel='me noopener';a.textContent=t;return a};
+  const pv=document.querySelector('footer a[href="privacy"]');if(pv)pv.after(' · ',li('LinkedIn'));
+  document.querySelectorAll('[data-linkedin]').forEach(p=>{p.replaceChildren(li('Connect with me on LinkedIn'));p.hidden=false});
+}
+
 (function(){
 const doc=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -40,7 +48,9 @@ if(menu){
     if(page==='quiz')quiz.setAttribute('aria-current','page');
     const pr=document.createElement('a');pr.href='pricing';pr.textContent='Pricing';
     if(page==='pricing')pr.setAttribute('aria-current','page');
-    menu.replaceChildren(home,dd,pr,quiz);
+    const ab=document.createElement('a');ab.href='about';ab.textContent='About';
+    if(page==='about')ab.setAttribute('aria-current','page');
+    menu.replaceChildren(home,dd,pr,ab,quiz);
     if(page!=='book'){
       const chk=document.getElementById('check');
       const cta=document.createElement('a');cta.className='dd-cta';cta.textContent='Book a call';
