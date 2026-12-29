@@ -112,3 +112,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 @media (prefers-reduced-motion:reduce){.float-cta{transform:none}}
 @media (max-width:420px){.menu.dd-on{gap:4px;padding:10px 6px}.menu.dd-on>a,.dd-btn{padding:9px 10px;font-size:13px}}
 @media (max-width:380px){.menu.dd-on>a[href="quiz"]{display:none}}
+/* Phones: the logo already links home, so Home makes room for About */
+@media (max-width:480px){.menu.dd-on>a[href="/"]{display:none}}
